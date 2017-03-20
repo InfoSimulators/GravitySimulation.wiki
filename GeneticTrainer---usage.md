@@ -1,0 +1,51 @@
+# How to GeneticTrainer
+
+To train with the GeneticTrainer, you need a few prerequisites. 
+- You need to know how many planets the optimized system is supposed to have.
+- You need to know how many arguments each planet has.
+- Then you need to decide a size of each generation (how many phenotypes will be created / how many simulations will be executed each generation). The more the better for the learning process, but it may obviously be heavy on calculations, and a huge amount does not help if no generations can be processed.
+
+Then you can already create your GeneticTrainer instance, using the constructor! :D 
+
+`GeneticTrainer trainer = new GeneticTrainer(int numPlanets, int paramsPerPlanet, int genomesPerGeneration);`
+
+_At this point it would be clever to decide on an Evaluator - see the corresponding how-to for that_
+
+To start of, you need to create the first generation of genomes, which will be randomly generated:
+
+`trainer.generateFirstGeneration();`
+
+Now we have generated a generation. But this is only the numbers to start with. There's no simulation executed or created yet. To create the generations, simply call:
+
+`trainer.startSimulations();`
+
+The simulations are now created, but nothing has been calculated yet. The next interesting part is updating all simulations once (meaning calculating the next situation for all the simulations):
+
+`trainer.step();`
+
+Now it might already be that all simulations have ended, or not. To find out there's a method:
+
+`trainer.isRunningSimulations()`
+
+It returns `false` if they all have finished, meaning you can end executing steps. It returns `true` if there are still some simulations left. _It might be clever to stop making steps after a set period of steps to ensure that all simulations end at some point. If there has been the ideal find, the simulation would never end... Which could create Problems or be simply annoying._
+
+Now that the simulations are done executing, we can evaluate the generation. To do so, we pass the result of
+
+`trainer.getEvalEvents()`
+
+into out the evaluator from earlier (and ideally save the results):
+
+`float[] results = evaluator.eval(trainer.getEvalEvents());`
+
+Now that the generation has been created, executed and evaluated, we can create the next generation based on the data, by passing the result of the evaluation and the evaluator-type into this function:
+
+`trainer.generateNextGeneration(results, evaluator.isCostFunction());`
+
+Now you have a new generation, just like it was after the call to `trainer.generateFirstGeneration()`. So you can start the process from there again, for as long as you want. The longer, the more training.
+
+## Additional info
+There's things to configure, which can be called between different parts of the execution process above, or before, which will be explained now.
+
+There are also some methods to get info to show on screen, as the above only runs in the background and doesn't give any info as to what to render. This has the advantage that it can be decided to only render every second step, essentially creating a time-lapse.
+
+// TODO
