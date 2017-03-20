@@ -29,11 +29,7 @@ Now it might already be that all simulations have ended, or not. To find out the
 
 It returns `false` if they all have finished, meaning you can end executing steps. It returns `true` if there are still some simulations left. _It might be clever to stop making steps after a set period of steps to ensure that all simulations end at some point. If there has been the ideal find, the simulation would never end... Which could create Problems or be simply annoying._
 
-Now that the simulations are done executing, we can evaluate the generation. To do so, we pass the result of
-
-`trainer.getEvalEvents()`
-
-into out the evaluator from earlier (and ideally save the results):
+Now that the simulations are done executing, we can evaluate the generation. To do so, we pass the result of `trainer.getEvalEvents()` into out the evaluator from earlier (and ideally save the results):
 
 `float[] results = evaluator.eval(trainer.getEvalEvents());`
 
