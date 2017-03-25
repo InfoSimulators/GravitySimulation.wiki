@@ -46,6 +46,17 @@ These are PhysicsObjects, which can be interacted with in a verity of ways (ther
 * setPosition(Vector2): Sets the position of the object.
 * .collider : Returns the collider as a polygon.
 
+## How to work with Polygons
+
+* Add vertices: collider.addVertex(PolarVector2)
+* Scale: collider.scale(float)
+* Get vertices: collider.getVertices()
+
+## Other features
+
+* Limit the size of the space: simulation.space.observableRange = maxRadius
+
+
 
 
 
