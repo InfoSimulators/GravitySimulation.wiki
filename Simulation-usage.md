@@ -31,7 +31,7 @@ To get a ArrayList with all objects in the simulation call getContent().
 
 To get the initially provided configuration call getInitialConfig().
 
-To add objects to the simulation call addObject and provide a position as Vector2, a velocity as Vector2, a mass as float and a collider as Polygon. Another way of adding an initialized PhysicObject is to call simulation.space.registerPhysicsObject(object) with object being an initialized PhysicObject.
+To add objects to the simulation call addObject and provide a position as Vector2, a velocity as Vector2, a mass as float and a collider as Polygon. Another way of adding an initialized PhysicsObject is to call simulation.space.registerPhysicsObject(object) with object being an initialized PhysicsObject.
 
 ## What to do with a simulation
 
