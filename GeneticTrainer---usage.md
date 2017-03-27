@@ -44,4 +44,13 @@ There's things to configure, which can be called between different parts of the 
 
 There are also some methods to get info to show on screen, as the above only runs in the background and doesn't give any info as to what to render. This has the advantage that it can be decided to only render every second step, essentially creating a time-lapse.
 
-// TODO
+### Configuring mutation-chances
+
+Before generating a new generation, you have the possibility to change the chance of the genomes mutating at any time you want. This is supported to allow a higher mutational-chance if the learning curve seems to have found a maximum, which might be local. To set the two parameters that define mutational chances, use the functions:
+
+- `setChanceOfMutation(float)`
+- `setChanceOfCompleteMutation(float)`
+
+The first just sets the chance for a genome to mutate at all. The default value is 3% (or .03F). The second sets the chance that a genome that was selected for mutation changes to a completely random value instead of just changing the current value slightly in any direction. The default value is 4% (or .04F). It generally is a good idea to keep the best genome for the next generation if these chances are relatively high. It might be a bad idea if the phenotype-count is relatively small for each generation and the chances of mutation as well, to ensure enough diversity and change from generation to generation.
+
+The setters have accordingly-named getters.
