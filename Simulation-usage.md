@@ -40,21 +40,32 @@ This is what the method getContent() is for. It returns an ArrayList with all ob
 
 These are PhysicsObjects, which can be interacted with in a verity of ways (there are even more ways, but these are ignored as these are the most important methods):
 
-* getMass(): Returns the mass of the object.
-* setMass(float): Sets the mass.
-* getPosition(): Returns the position of the object.
-* setPosition(Vector2): Sets the position of the object.
-* .collider : Returns the collider as a polygon.
+* `getMass()`: Returns the mass of the object.
+* `setMass(float)`: Sets the mass.
+* `getPosition()`: Returns the position of the object.
+* `setPosition(Vector2)`: Sets the position of the object.
 
-## How to work with Polygons
+Additional in case of rendering:
+* `getVertices()`: returns all vertices of the attached polygon.
 
-* Add vertices: collider.addVertex(PolarVector2)
-* Scale: collider.scale(float)
-* Get vertices: collider.getVertices()
 
-## Other features
+## Settings
 
-* Limit the size of the space: simulation.space.observableRange = maxRadius
+Limit the size of the space: `simulation.space.observableRange = (float) maxRadius;`
+
+Set the simulated time between calls of update. Be cautious, as this number is highly influencing the accuracy of the simulation. Numbers should not surpass 60 or undercut 0.001, to get a comparable result
+
+`simulation.space.setDeltaTime((float) deltatime)`;
+
+## Events
+
+If certain things happen, events are fired, which can be handled with EventRegistry.getEvents().
+These are:
+* An object leaves the space.
+* An object collides with another.
+* An object unites with another.
+* An object moves.
+* The simulation ends.
 
 
 
