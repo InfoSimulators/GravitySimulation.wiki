@@ -9,7 +9,7 @@ Then you can already create your GeneticTrainer instance, using the constructor!
 
 `GeneticTrainer trainer = new GeneticTrainer(int numPlanets, int paramsPerPlanet, int genomesPerGeneration);`
 
-_At this point it would be clever to decide on an Evaluator - see the corresponding how-to for that_
+_At this point it would be clever to decide on an Evaluator - see the corresponding how-to for that. Note that it is possible to use different evaluators between each generation. It might not be clever though, as the regularity of one evaluator ensures a constant optimization towards one goal. But you might find it helpful to have some evaluators to optimize specific aspects for more controlled development._
 
 To start of, you need to create the first generation of genomes, which will be randomly generated:
 
