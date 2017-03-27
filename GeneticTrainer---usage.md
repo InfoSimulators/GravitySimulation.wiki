@@ -64,3 +64,18 @@ Before generating a new generation, you have the possibility to change the chanc
 The first just sets the chance for a genome to mutate at all. The default value is 3% (or .03F). The second sets the chance that a genome that was selected for mutation changes to a completely random value instead of just changing the current value slightly in any direction. The default value is 4% (or .04F). It generally is a good idea to keep the best genome for the next generation if these chances are relatively high. It might be a bad idea if the phenotype-count is relatively small for each generation and the chances of mutation as well, to ensure enough diversity and change from generation to generation.
 
 The setters have accordingly-named getters.
+
+### Learning Curves
+
+Learning curves or learning graphs show the performance over time. This enables manually evaluating the current progress and changing parameters accordingly.
+
+The user can configure learning curves completely on their own, but there will be some helper-functions to make this easier and faster.
+
+The GeneticTrainer has a few methods to calculate and remember learning history and thereby generating values for learning-graphs:
+
+- `getLearningGraphHeight()` **float** The maximum height the graph can reach. This exists for calculatory purposes. Defaults to 100.
+- `configureLearningGraphHeight(float)` **void** Sets the maximum height the graph can reach. Be careful: changing this after already having added points to the graph might mess it up! Defaults to 100 and does not need to be changed.
+- `addLearningGraphPoints(float[] points, float maxValue, boolean byCostFunction)` **void** This method adds points to the graphs. The values for this can be extruded from the evaluator, using the `eval(...)`, `maxValue()` and `isCostFunction()` methods. Note: you might want to save the result of `eval(...)` to a variable, because you might want to change it before giving it to this method, and you likely will want to pass it to `generateNextGeneration(...)`. To not have a graph for every genome, use the LearningCurveHelper-class to get some basic examples of values extruded, like maximum, minimum or average.
+- `getLearningGraphs()` **ArrayList<float[]>** This method returns the values for all the points. The index in the ArrayList determines the x-Coord, the index in the float[] determines which graph the point belongs to and the value of the float[] determines the y-Coord.
+- `getLearningCurveNames()` **String[]** Returns an array of names that can be used to display the graphs with the names. Defaults to `{ "Top", "Avg", "Low" }`.
+- `setLearningCurveNames(String[])` **void** This method sets the names that can be accessed with the method above.
