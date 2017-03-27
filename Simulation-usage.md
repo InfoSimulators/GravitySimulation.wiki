@@ -1,3 +1,12 @@
+# A quick overview about vectors.
+
+There are 2 types of vectors. Cartesian and polar ones.
+
+In this project Cartesian ones are used prioritize and in all but the following cases:
+* The vertices of polygons as they are stored internally. This allows for quick ordering counterclockwise.
+* The initial configuration.
+
+
 # Simulation usage WIP
 
 ## How to create a simulation?
