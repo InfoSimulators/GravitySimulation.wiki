@@ -31,7 +31,8 @@ This is how every dimension should look like
 * configuration[n][4] The angle of the velocity.
 * configuration[n][5] The size of the object.
 * configuration[n][6] The number of vertices of the object. Can be omitted. If so the shape is a sphere.
-
+* configuration[n][6+] If more then 7 parameters are given, an irregular Polygon is created from that.
+Here the syntax is as follows: Alternately two factors are given. The first is the type of polygon to add and the second one is the angle in which this Polygon will unite with the resulting object of all previous unitys.
 ## How to run a simulation?
 
 After creation a simulation is run by calling update() repetitively on it.
