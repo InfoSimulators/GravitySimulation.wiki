@@ -44,6 +44,16 @@ There's things to configure, which can be called between different parts of the 
 
 There are also some methods to get info to show on screen, as the above only runs in the background and doesn't give any info as to what to render. This has the advantage that it can be decided to only render every second step, essentially creating a time-lapse.
 
+### Keep the best genome
+
+The trainer has the option to keep the best performing generation and simply copy it for the next generation, to ensure that no performance-loss is possible. While this generally sounds like a good idea, if the phenotype-amount per generation is very small it is generally better to not do this, if the mutational chances are low as well, to ensure diversity and change over generations. But once the amount is higher, this should generally be enabled.
+
+- `keepsBest()` **boolean** Whether this option is enabled. Defaults to false.
+- `enableKeepBest()` **void** Enables this option.
+- `disableKeepBest()` **void** Disables this option.
+- `toggleKeepBest()` **void** Toggles this option. Meaning a true becomes a false and a false becomes a true.
+- `setKeepBest(boolean)` **void** Sets this option to whatever state passed as parameter.
+
 ### Configuring mutation-chances
 
 Before generating a new generation, you have the possibility to change the chance of the genomes mutating at any time you want. This is supported to allow a higher mutational-chance if the learning curve seems to have found a maximum, which might be local. To set the two parameters that define mutational chances, use the functions:
