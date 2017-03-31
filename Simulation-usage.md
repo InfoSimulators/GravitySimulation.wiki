@@ -55,9 +55,6 @@ These are PhysicsObjects, which can be interacted with in a verity of ways (ther
 * `getPosition()`: Returns the position of the object.
 * `setPosition(Vector2)`: Sets the position of the object.
 
-Additional in case of rendering:
-* `getVertices()`: returns all vertices of the attached polygon.
-
 
 ## Settings
 
